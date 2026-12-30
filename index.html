@@ -62,6 +62,40 @@
     .section-heading h2 { margin: 0; font-family: var(--serif); font-size: 29px; font-weight: 400; letter-spacing: -.025em; }
     .section-heading p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
     .text-button { padding: 8px 0; color: var(--green); background: none; border: 0; font-size: 13px; font-weight: 700; }
+    .place-explorer { margin: 30px 0 28px; }
+    .place-explorer-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+    .place-explorer-heading h3 { margin: 0; font-family: var(--serif); font-size: 25px; font-weight: 400; }
+    .place-explorer-heading p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .carousel-controls { display: flex; gap: 7px; }
+    .carousel-control { width: 36px; height: 36px; display: grid; place-items: center; color: var(--green); background: var(--white); border: 1px solid var(--line); border-radius: 50%; font-size: 18px; }
+    .carousel-control:hover { background: var(--green-soft); }
+    .place-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, calc((100% - 30px) / 3)); gap: 15px; overflow-x: auto; padding: 2px 2px 12px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+    .place-card { min-width: 0; overflow: hidden; padding: 0; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 7px; text-align: left; scroll-snap-align: start; transition: transform .18s ease, box-shadow .18s ease; }
+    .place-card:hover, .place-card:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .place-card img { display: block; width: 100%; height: 170px; object-fit: cover; background: var(--green-soft); }
+    .place-card-copy { display: block; padding: 14px 15px 15px; }
+    .place-card-area { display: block; margin-bottom: 4px; color: var(--orange); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .place-card-title { display: block; margin-bottom: 5px; font-family: var(--serif); font-size: 20px; }
+    .place-card-description { display: block; min-height: 36px; color: var(--muted); font-size: 11px; }
+    .place-card-cta { display: inline-block; margin-top: 9px; color: var(--green); font-size: 11px; font-weight: 700; }
+    .photo-credit { display: block; margin-top: 8px; color: var(--muted); font-size: 10px; }
+    .place-dialog { width: min(800px, calc(100% - 24px)); max-width: none; max-height: min(90vh, 900px); overflow: auto; padding: 0; color: var(--ink); background: var(--white); border: 0; border-radius: 10px; box-shadow: 0 28px 90px rgba(0,0,0,.26); }
+    .place-dialog::backdrop { background: rgba(26,31,26,.68); backdrop-filter: blur(3px); }
+    .place-dialog-head { position: relative; }
+    .place-dialog-image { display: block; width: 100%; height: clamp(210px, 34vw, 350px); object-fit: cover; background: var(--green-soft); }
+    .dialog-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; color: white; background: rgba(25,30,25,.75); border: 1px solid rgba(255,255,255,.5); border-radius: 50%; font-size: 21px; }
+    .place-dialog-body { padding: 24px 28px 28px; }
+    .place-dialog-body h2 { margin: 0 0 8px; font-family: var(--serif); font-size: clamp(28px, 4vw, 38px); font-weight: 400; }
+    .place-dialog-intro { max-width: 680px; color: #55584f; font-size: 14px; }
+    .place-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 18px 0; }
+    .place-fact { padding: 13px 14px; background: #f5f4ed; border: 1px solid #eeece4; border-radius: 6px; }
+    .place-fact h3 { margin: 0 0 4px; color: var(--green); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+    .place-fact p { margin: 0; color: #55584f; font-size: 12px; }
+    .place-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .place-links a { display: inline-block; padding: 9px 11px; color: var(--green); background: var(--green-soft); border-radius: 5px; font-size: 11px; font-weight: 700; text-decoration: none; }
+    .place-links a:hover { background: #dfe9dd; }
+    .photo-attribution { margin: 15px 0 0; color: var(--muted); font-size: 10px; }
+    .price-disclaimer { margin: 14px 0 0; padding: 11px 13px; color: #68523f; background: var(--orange-soft); border-radius: 5px; font-size: 11px; }
     .days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
     .day-card, .panel-card { background: var(--white); border: 1px solid var(--line); border-radius: 7px; }
     .day-card { padding: 21px 22px 18px; }
@@ -134,6 +168,7 @@
       .hero { min-height: 280px; padding: 35px 25px; }
       .hero::before { left: 12%; opacity: .43; }
       .days, .bottom-grid { grid-template-columns: 1fr; }
+      .place-track { grid-auto-columns: minmax(235px, calc((100% - 15px) / 2)); }
       .essential-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .trip-controls { align-items: flex-start; }
       .control-group { gap: 9px; }
@@ -149,12 +184,15 @@
       .date-control { width: 100%; }
       .date-control input { min-width: 0; flex: 1; width: 1px; }
       .tabs { overflow-x: auto; }
+      .place-track { grid-auto-columns: minmax(250px, 86%); }
       .tab { padding: 11px 12px; white-space: nowrap; }
       .section-heading { align-items: flex-start; }
       .budget-form { grid-template-columns: 1fr 95px; }
       .budget-form button { grid-column: 1 / -1; }
       .todo-form { grid-template-columns: 1fr; }
       .checklist { grid-template-columns: 1fr; }
+      .place-dialog-body { padding: 20px 17px 22px; }
+      .place-facts { grid-template-columns: 1fr; }
       .essential { min-height: 145px; padding: 13px; }
       .footer { align-items: flex-start; flex-direction: column; }
     }
@@ -216,7 +254,18 @@
         <div><h2>A good first three days</h2><p>Easy-going routes, grouped by neighborhood. Swap things around as you like.</p></div>
         <a class="text-button" href="https://www.google.com/maps/search/Hyderabad+tourist+attractions" target="_blank" rel="noopener noreferrer">Explore the map ↗</a>
       </div>
+      <section class="place-explorer" aria-labelledby="place-explorer-title">
+        <div class="place-explorer-heading">
+          <div><h3 id="place-explorer-title">Swipe through the city</h3><p>Open a place for its story, entry budget, food tips, and transit links.</p></div>
+          <div class="carousel-controls">
+            <button id="places-prev" class="carousel-control" type="button" aria-label="Previous places">‹</button>
+            <button id="places-next" class="carousel-control" type="button" aria-label="Next places">›</button>
+          </div>
+        </div>
+        <div id="place-track" class="place-track" role="region" aria-label="Featured Hyderabad places"></div>
+      </section>
       <div class="days" id="days"></div>
+      <dialog id="place-dialog" class="place-dialog" aria-labelledby="place-dialog-title"></dialog>
       <div class="tip-row"><strong>A little local wisdom</strong><span>Start early for the old city, carry water, and use app-based cabs or the Metro for longer hops. Traffic can make short distances take a while.</span></div>
       <div class="bottom-grid">
         <section class="panel-card" aria-labelledby="budget-title">
@@ -301,6 +350,144 @@
           ]
         }
       ];
+      const places = [
+        {
+          name: "Charminar",
+          area: "Old City",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Charminar_Hyderabad_1.jpg/1280px-Charminar_Hyderabad_1.jpg",
+          imageAlt: "The four minarets and arches of Charminar in Hyderabad",
+          photoCredit: "DidierTais · CC BY-SA 3.0",
+          photoPage: "https://commons.wikimedia.org/wiki/File:Charminar_Hyderabad_1.jpg",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          description: "Hyderabad’s signature 1591 monument sits at the center of the old-city bazaar quarter. Come early for a calmer look, then explore the lanes around it.",
+          highlights: "Four landmark minarets, old-city street life, Laad Bazaar, and the nearby Mecca Masjid.",
+          time: "Allow 1–2 hours; add more for the bazaar and nearby sights.",
+          entry: "Budget roughly ₹50–₹300 per visitor if entering the monument; category and current ASI rates can differ.",
+          food: "Try Irani chai and Osmania biscuits nearby (about ₹50–₹150); a local biryani or kebab meal is often around ₹200–₹500 per person.",
+          transit: "Use live transit directions to find the nearest operating Metro connection and bus stop; expect an auto or walk for the last stretch.",
+          mapQuery: "Charminar Hyderabad",
+          official: "https://hyderabad.telangana.gov.in/tourist-place/charminar/"
+        },
+        {
+          name: "Chowmahalla Palace",
+          area: "Old City",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Chowmahalla_Palace_01.jpg/1280px-Chowmahalla_Palace_01.jpg",
+          imageAlt: "Courtyard and architecture at Chowmahalla Palace",
+          photoCredit: "Bernard Gagnon · CC BY-SA 3.0",
+          photoPage: "https://commons.wikimedia.org/wiki/File:Chowmahalla_Palace_01.jpg",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          description: "The former seat of the Nizams is a beautifully restored palace complex with courtyards, halls, and a museum collection.",
+          highlights: "Khilwat Mubarak, the palace courtyards, vintage cars, and the architecture of the Asaf Jahi era.",
+          time: "Allow 1.5–2.5 hours; check the current weekly closing day before you go.",
+          entry: "Plan about ₹100–₹400 per visitor; ticket category, photography, and special exhibits may change the total.",
+          food: "Old-city cafés and meal stops: allow about ₹150–₹500 per person; Irani chai and bakery snacks are less.",
+          transit: "Search live Metro and TSRTC options; this Old City stop may need a last-mile auto from the nearest Metro station.",
+          mapQuery: "Chowmahalla Palace Hyderabad",
+          official: "https://tourism.telangana.gov.in/page/hyderabad"
+        },
+        {
+          name: "Golconda Fort",
+          area: "Western Hyderabad",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Golconda_Fort_005.jpg/1280px-Golconda_Fort_005.jpg",
+          imageAlt: "Stone ramparts and gardens at Golconda Fort",
+          photoCredit: "Bernard Gagnon · CC BY-SA 3.0",
+          photoPage: "https://commons.wikimedia.org/wiki/File:Golconda_Fort_005.jpg",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          description: "A vast hilltop citadel with layered gates, ramparts, and sweeping city views. The climb is rewarding but exposed to sun and heat.",
+          highlights: "Fort walls, gateways, the acoustic demonstration area, and a panoramic upper-fort view.",
+          time: "Allow 2–3 hours; bring water and wear grippy walking shoes.",
+          entry: "Budget roughly ₹50–₹600 depending on visitor category and whether you add a show; check the current ASI ticket listing.",
+          food: "Carry water and a small snack. For a full meal, nearby west-side neighborhoods are roughly ₹200–₹600 per person.",
+          transit: "The fort is not a Metro-doorstep attraction. Use live transit directions, then plan an auto/cab or bus for the last mile.",
+          mapQuery: "Golconda Fort Hyderabad",
+          official: "https://asi.payumoney.com/"
+        },
+        {
+          name: "Qutb Shahi Tombs",
+          area: "Near Golconda",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Qutb_Shahi_Tomb_5.jpg/1280px-Qutb_Shahi_Tomb_5.jpg",
+          imageAlt: "Domed Qutb Shahi tomb framed by the surrounding gardens",
+          photoCredit: "Alaka123 · CC BY-SA 4.0",
+          photoPage: "https://commons.wikimedia.org/wiki/File:Qutb_Shahi_Tomb_5.jpg",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          description: "A garden complex of domed royal tombs and mosques, close enough to pair with Golconda Fort on the same day.",
+          highlights: "The domed tombs, restored garden paths, carved details, and quiet views toward the fort area.",
+          time: "Allow 1–2 hours; combine with Golconda but leave travel and heat breaks between them.",
+          entry: "Budget roughly ₹50–₹300 per visitor; confirm the current ticket and any special-site fees before arrival.",
+          food: "Eat before or after the visit; nearby Tolichowki/Shaikpet meal options commonly budget around ₹200–₹500 per person.",
+          transit: "Search live Metro directions and nearby bus stops; the final connection is usually a road leg, so check the route before leaving.",
+          mapQuery: "Qutb Shahi Tombs Hyderabad",
+          official: "https://asi.payumoney.com/"
+        },
+        {
+          name: "Salar Jung Museum",
+          area: "Musi River · Old City",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Salar_Jung_Museum%2C_Hyderabad%2C_India.jpg/1280px-Salar_Jung_Museum%2C_Hyderabad%2C_India.jpg",
+          imageAlt: "The historic Salar Jung Museum building in Hyderabad",
+          photoCredit: "Omer123hussain · CC BY-SA 4.0",
+          photoPage: "https://commons.wikimedia.org/wiki/File:Salar_Jung_Museum,_Hyderabad,_India.jpg",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          description: "One of India’s major art museums, with galleries spanning Indian, Persian, European, East Asian, and other collections.",
+          highlights: "The collection galleries, clocks, sculpture, textiles, and the famous Veiled Rebecca when on display.",
+          time: "Allow 2.5–4 hours. Check the museum’s current hours, weekly closure, and gallery notices.",
+          entry: "Check the museum’s official current ticket page; allow roughly ₹50–₹500 per visitor depending on category and add-ons.",
+          food: "Plan a meal in Afzalgunj or central Hyderabad; a simple local meal is about ₹120–₹300, a sit-down meal about ₹250–₹600.",
+          transit: "Use the live transit planner for the nearest open Metro station and bus connection; MGBS/old-city links may need a short last-mile ride.",
+          mapQuery: "Salar Jung Museum Hyderabad",
+          official: "https://salarjungmuseum.in/"
+        },
+        {
+          name: "Hussain Sagar & Buddha statue",
+          area: "Central Hyderabad",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Aerial_view_of_Hussain_Sagar_from_Bansalipet.jpg/1280px-Aerial_view_of_Hussain_Sagar_from_Bansalipet.jpg",
+          imageAlt: "Aerial view of Hussain Sagar lake and the Buddha statue",
+          photoCredit: "iMahesh · CC BY-SA 4.0",
+          photoPage: "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Hussain_Sagar_from_Bansalipet.jpg",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          description: "A central city lake known for its large Buddha statue, waterfront promenades, and evening views.",
+          highlights: "The Buddha statue, Tank Bund promenade, and nearby parks. Boat services are weather- and schedule-dependent.",
+          time: "Allow 1–2 hours; check current boat schedules before planning around a ride.",
+          entry: "The public waterfront is generally free; budget roughly ₹100–₹500 for optional boat rides and confirm current operator rates.",
+          food: "Nearby cafés and casual restaurants typically need about ₹150–₹600 per person; prices vary by venue.",
+          transit: "Use live Metro and TSRTC directions for the chosen waterfront access point; the lake has several stops and last-mile routes.",
+          mapQuery: "Hussain Sagar Buddha statue Hyderabad",
+          official: "https://tourism.telangana.gov.in/page/hyderabad"
+        },
+        {
+          name: "Birla Mandir",
+          area: "Naubat Pahad · Central Hyderabad",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Birla_Mandir%2C_Hyderabad.png/1280px-Birla_Mandir%2C_Hyderabad.png",
+          imageAlt: "White stone architecture of Birla Mandir in Hyderabad",
+          photoCredit: "Nikhilb239 · CC BY 4.0",
+          photoPage: "https://commons.wikimedia.org/wiki/File:Birla_Mandir,_Hyderabad.png",
+          licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+          description: "A white-marble temple on Naubat Pahad with broad views over central Hyderabad.",
+          highlights: "The temple’s carved marble architecture and the city view from the hilltop. Follow current visitor and photography rules.",
+          time: "Allow 1–1.5 hours, including the uphill approach and security arrangements.",
+          entry: "Usually no entry fee is listed; confirm current visitor rules at the temple. Keep a little cash for nearby transport.",
+          food: "Central Hyderabad has cafés and restaurants; plan roughly ₹150–₹600 per person depending on the meal.",
+          transit: "Check live Metro and bus directions to the temple entrance, then allow for a short uphill walk or local ride.",
+          mapQuery: "Birla Mandir Hyderabad",
+          official: "https://tourism.telangana.gov.in/page/hyderabad"
+        },
+        {
+          name: "Shilparamam",
+          area: "HITEC City · Madhapur",
+          image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Entrance_of_Shilparamam%2C_Jubileehills.jpg/1280px-Entrance_of_Shilparamam%2C_Jubileehills.jpg",
+          imageAlt: "Entrance to Shilparamam arts and crafts village",
+          photoCredit: "iMahesh · CC BY-SA 4.0",
+          photoPage: "https://commons.wikimedia.org/wiki/File:Entrance_of_Shilparamam,_Jubileehills.jpg",
+          licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+          description: "An arts-and-crafts village showcasing regional craft stalls, cultural programs, and seasonal events.",
+          highlights: "Handicrafts, village-style architecture, food stalls, and any scheduled performances or festivals.",
+          time: "Allow 1.5–3 hours; event schedules and stall availability vary by day.",
+          entry: "Keep roughly ₹50–₹200 for entry and allow extra for events or purchases; confirm the current gate fee before visiting.",
+          food: "On-site stalls and nearby Madhapur restaurants range from about ₹150–₹600 per person.",
+          transit: "Use live directions to Shilparamam and confirm the last-mile Metro or bus connection for your visit time.",
+          mapQuery: "Shilparamam Hyderabad",
+          official: "https://tourism.telangana.gov.in/page/hyderabad"
+        }
+      ];
       const packing = ["Government ID & booking details", "Comfortable walking shoes", "Sun hat, sunscreen & sunglasses", "Reusable water bottle", "Light layers / modest temple wear", "Personal medication & basics", "Power bank and charging cable", "A little cash for small purchases"];
       const starterTodos = [
         { text: "Book travel to Hyderabad", done: false },
@@ -346,6 +533,24 @@
       }
       function mapUrl(place) {
         return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place);
+      }
+      function transitDirectionsUrl(place) {
+        return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(place) + "&travelmode=transit";
+      }
+      function renderPlaceCards() {
+        document.getElementById("place-track").innerHTML = places.map(function (place, index) {
+          return '<button class="place-card" type="button" data-place-index="' + index + '" aria-label="View details for ' + escapeHtml(place.name) + '"><img src="' + escapeHtml(place.image) + '" alt="' + escapeHtml(place.imageAlt) + '" loading="lazy"><span class="place-card-copy"><span class="place-card-area">' + escapeHtml(place.area) + '</span><span class="place-card-title">' + escapeHtml(place.name) + '</span><span class="place-card-description">' + escapeHtml(place.description) + '</span><span class="place-card-cta">Explore this place ↗</span><span class="photo-credit">Photo: ' + escapeHtml(place.photoCredit) + '</span></span></button>';
+        }).join("");
+      }
+      function showPlace(index) {
+        const place = places[index];
+        if (!place) return;
+        const dialog = document.getElementById("place-dialog");
+        const transitQuery = "nearest Hyderabad Metro station to " + place.mapQuery;
+        const busQuery = "bus stops near " + place.mapQuery;
+        dialog.innerHTML = '<div class="place-dialog-head"><img class="place-dialog-image" src="' + escapeHtml(place.image) + '" alt="' + escapeHtml(place.imageAlt) + '"><button class="dialog-close" type="button" aria-label="Close place details">×</button></div><div class="place-dialog-body"><p class="eyebrow">' + escapeHtml(place.area) + ' · HYDERABAD</p><h2 id="place-dialog-title">' + escapeHtml(place.name) + '</h2><p class="place-dialog-intro">' + escapeHtml(place.description) + '</p><div class="place-facts"><article class="place-fact"><h3>Don’t miss</h3><p>' + escapeHtml(place.highlights) + '</p></article><article class="place-fact"><h3>Time to allow</h3><p>' + escapeHtml(place.time) + '</p></article><article class="place-fact"><h3>Entry &amp; activities</h3><p>' + escapeHtml(place.entry) + '</p></article><article class="place-fact"><h3>Food nearby</h3><p>' + escapeHtml(place.food) + '</p></article><article class="place-fact"><h3>Metro &amp; bus</h3><p>' + escapeHtml(place.transit) + '</p></article></div><div class="place-links"><a href="' + mapUrl(place.mapQuery) + '" target="_blank" rel="noopener noreferrer">Open place in Maps ↗</a><a href="' + transitDirectionsUrl(place.mapQuery) + '" target="_blank" rel="noopener noreferrer">Plan transit route ↗</a><a href="' + mapUrl(transitQuery) + '" target="_blank" rel="noopener noreferrer">Find nearest Metro ↗</a><a href="' + mapUrl(busQuery) + '" target="_blank" rel="noopener noreferrer">Find nearby bus stops ↗</a><a href="' + escapeHtml(place.official) + '" target="_blank" rel="noopener noreferrer">Official info / tickets ↗</a><a href="https://ltmetro.com/" target="_blank" rel="noopener noreferrer">Hyderabad Metro ↗</a><a href="https://www.tsrtconline.in/oprs-web/" target="_blank" rel="noopener noreferrer">TSRTC buses ↗</a></div><p class="photo-attribution">Photo: ' + escapeHtml(place.photoCredit) + ' · <a href="' + escapeHtml(place.photoPage) + '" target="_blank" rel="noopener noreferrer">Image source</a> · <a href="' + escapeHtml(place.licenseUrl) + '" target="_blank" rel="noopener noreferrer">License</a></p><p class="price-disclaimer">Prices are broad planning estimates in INR, not live quotes. Food prices vary by venue; monument fees, show tickets, schedules, transit routes, and closures can change. Confirm with the official venue and live map before you go.</p></div>';
+        dialog.showModal();
+        dialog.querySelector(".dialog-close").addEventListener("click", function () { dialog.close(); });
       }
       function renderDays() {
         const count = Number(state.length) || 3;
@@ -399,6 +604,9 @@
         rows.push(["Trip", "Start date", state.start || "Not set", "", "", ""]);
         rows.push(["Trip", "End date", state.end || "Not set", "", "", ""]);
         rows.push(["Trip", "Itinerary length", (Number(state.length) || 3) + " days", "", "", ""]);
+        places.forEach(function (place) {
+          rows.push(["Place guide", place.name, "Featured", "", "", place.area + " | " + place.description + " | Activity budget: " + place.entry + " | Food: " + place.food + " | Transit: " + place.transit + " | Map: " + mapUrl(place.mapQuery)]);
+        });
         plans.slice(0, Number(state.length) || 3).forEach(function (day, dayIndex) {
           day.stops.forEach(function (stop) {
             rows.push(["Itinerary — Day " + (dayIndex + 1), stop[1], "Planned", stop[0], "", stop[2] + " | Map: " + mapUrl(stop[3])]);
@@ -451,9 +659,26 @@
       endInput.value = state.end;
       lengthInput.value = state.length;
       renderDays();
+      renderPlaceCards();
       renderBudget();
       renderChecklist();
       renderTodos();
+      const placeTrack = document.getElementById("place-track");
+      placeTrack.addEventListener("click", function (event) {
+        const card = event.target.closest("[data-place-index]");
+        if (card) showPlace(Number(card.dataset.placeIndex));
+      });
+      document.getElementById("places-prev").addEventListener("click", function () {
+        const card = placeTrack.querySelector(".place-card");
+        if (card) placeTrack.scrollBy({ left: -(card.getBoundingClientRect().width + 15), behavior: "smooth" });
+      });
+      document.getElementById("places-next").addEventListener("click", function () {
+        const card = placeTrack.querySelector(".place-card");
+        if (card) placeTrack.scrollBy({ left: card.getBoundingClientRect().width + 15, behavior: "smooth" });
+      });
+      document.getElementById("place-dialog").addEventListener("click", function (event) {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      });
       document.getElementById("export-csv").addEventListener("click", exportTripCsv);
       document.getElementById("print-expense-receipt").addEventListener("click", showExpenseReceipt);
       startInput.addEventListener("change", function () { state.start = startInput.value; save(); renderDays(); });
